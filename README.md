@@ -13,6 +13,7 @@ This script automates the maintenance of multiple services running in Docker and
 9. **OmniTools**
 10. **Pangolin**
 11. **OpenWebUI**
+12. **Wiki.js**
 
 It simplifies maintenance by pulling the latest images, restarting containers, and performing routine tasks to ensure your services are always up-to-date and backed up.
 
@@ -106,6 +107,12 @@ PANGOLIN_COMPOSE_FILE=""
 
 UPDATE_OPENWEBUI=false
 OPENWEBUI_COMPOSE_FILE=""
+
+#-------------------------------------------------------
+###################### - Wiki.js - ######################
+
+UPDATE_WIKIJS=false
+WIKIJS_COMPOSE_FILE=""
 
 #-------------------------------------------------------
 

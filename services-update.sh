@@ -179,7 +179,7 @@ if [[ "${UPDATE_PHOTOPRISM:-}" == "true" ]]; then
 
     # 5.1 Stop service
     log "Stopping PhotoPrism service..."
-    sudo systemctl stop pod-photoprism.service || error "Failed to stop PhotoPrism image!"
+    sudo systemctl stop photoprism-pod.service || error "Failed to stop PhotoPrism image!"
 
     # 5.2 Pull latest images
     log "Pulling latest PhotoPrism images..."
@@ -187,7 +187,7 @@ if [[ "${UPDATE_PHOTOPRISM:-}" == "true" ]]; then
 
     # 5.3 Start service
     log "Starting PhotoPrism service..."
-    sudo systemctl start pod-photoprism.service || error "Failed to start PhotoPrism!"
+    sudo systemctl start photoprism-pod.service || error "Failed to start PhotoPrism!"
 
     log "PhotoPrism Update completed."
 fi
@@ -312,11 +312,31 @@ if [[ "${UPDATE_OPENWEBUI:-}" == "true" ]]; then
     log "OpenWebUI Update completed."
 fi
 
-# 12. ========== Docker System Prune ==========
+# 12. ========== Wiki.js Update ==========
+if [[ "${UPDATE_WIKIJS:-}" == "true" ]]; then
+
+    require_compose "Wiki.js" "${WIKIJS_COMPOSE_FILE:-}"
+
+    # 12.1 Docker Compose Down
+    log "Stopping Wiki.js services..."
+    docker compose -f "$WIKIJS_COMPOSE_FILE" down || error "Failed to stop Wiki.js services!"
+
+    # 12.2 Docker Compose Pull
+    log "Pulling latest Wiki.js Docker Images..."
+    docker compose -f "$WIKIJS_COMPOSE_FILE" pull || error "Wiki.js Docker Compose Pull failed!"
+
+    # 12.3 Docker Compose Up
+    log "Starting Wiki.js services..."
+    docker compose -f "$WIKIJS_COMPOSE_FILE" up -d || error "Wiki.js Docker Compose Up failed!"
+
+    log "Wiki.js Update completed."
+fi
+
+# 13. ========== Docker System Prune ==========
 log "Removing unused Docker containers, images, networks, and build cache..."
 docker system prune -a -f || log "Docker System Prune failed."
 
-# 13. ========== Podman System Prune ==========
+# 14. ========== Podman System Prune ==========
 log "Removing unused Podman containers, images, networks, and build cache..."
 podman system prune -a -f || log "Podman System Prune failed."
 
